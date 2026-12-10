@@ -797,6 +797,40 @@ a{color:var(--deep2)}
   .phrases li{grid-template-columns:1fr}
 }
 
+/* ── 추천 도서 ────────────────────────────────────────── */
+.books{background:var(--paper);border-top:1px solid var(--line);padding:34px 0 30px}
+.books-in{max-width:1180px;margin:0 auto;padding:0 20px}
+.books-head{margin:0 0 16px}
+.books-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.books-head h2{margin:0 0 6px;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--deep);letter-spacing:-.02em}
+.books-sub{margin:0;font-size:13px;color:var(--muted);max-width:64ch}
+.book-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+.bk{
+  display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px 15px;
+  text-decoration:none;color:var(--ink);transition:.16s;height:100%
+}
+.bk:hover{border-color:#c3bda9;box-shadow:var(--shadow);transform:translateY(-1px)}
+.bk-n{font-family:var(--serif);font-size:12.5px;line-height:1.6;color:var(--accent);letter-spacing:.06em}
+.bk-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bk-name{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45}
+.bk-tag{
+  font-style:normal;font-size:10px;letter-spacing:.04em;font-weight:700;color:#5c5440;
+  background:#f2efe3;border:1px solid var(--line2);border-radius:999px;padding:1px 7px;
+  margin-left:5px;vertical-align:1px;white-space:nowrap
+}
+.bk-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+.bk-go{font-size:13px;line-height:1.4;color:var(--muted)}
+.bk:hover .bk-go{color:var(--accent)}
+.books-fine{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+@media (min-width:620px){
+  .book-list{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  .book-list{grid-template-columns:repeat(3,1fr)}
+  .bk-note{font-size:12px}
+}
+
 /* ── 함께 보기 · 추천 도구 ──────────────────────────────── */
 .along{background:var(--paper2);border-top:1px solid var(--line);padding:34px 0 38px}
 .along-in{max-width:1180px;margin:0 auto;padding:0 20px}
