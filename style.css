@@ -822,6 +822,7 @@ a{color:var(--deep2)}
   font-style:normal;font-size:10px;letter-spacing:.06em;font-weight:700;color:#2f6b4f;
   background:#e7f1e7;border:1px solid #c6ddc6;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px
 }
+.ac-name em.tag-kmong{color:#7a5410;background:#f6e7c8;border-color:#e8cf9b}
 .ac-note{font-size:12px;color:var(--muted);line-height:1.5}
 .ac-go{font-size:13px;color:var(--muted);line-height:1}
 .ac:hover .ac-go{color:var(--accent)}
