@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>셀프 마케팅 도우미 — 기초편 · 심화편</title>
+<meta name="description" content="1인 사업자·자영업을 위한 실전 마케팅 도구. 6일 로드맵, 후킹·글쓰기·썸네일 공식, 채널별 역할표, 1분 자가진단, 그리고 업종·소재 초안 생성기와 지시문 40선 실행기.">
+<meta name="theme-color" content="#0f3b34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="셀프 마케팅 도우미 — 기초편 · 심화편">
+<meta property="og:description" content="하루 30분, 엿새면 한 바퀴. 1인 사업자·자영업을 위한 실전 마케팅 도구.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b34'/%3E%3Ctext x='32' y='47' font-family='serif' font-size='36' fill='%23f3efe2' text-anchor='middle'%3E商%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#view">본문으로</a>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">商</span>
+      <div class="brand-text">
+        <p class="brand-kicker">기초편 · 심화편</p>
+        <h1>셀프 마케팅 도우미</h1>
+        <p class="brand-sub">1인 사업자·자영업 실전 마케팅 도구</p>
+      </div>
+    </div>
+    <div class="mast-side">
+      <p class="mast-line">기초편은 무료 · 심화편은 프로</p>
+      <div class="tierbox">
+        <span class="tier" id="tierChip">맛보기</span>
+        <button type="button" class="tier-btn" id="tierBtn">프로 체험 10분</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="편 선택">
+  <div class="tabs-in">
+    <button class="tab is-active" role="tab" aria-selected="true" data-lv="basic">
+      <span class="tab-name">기초편</span><span class="tab-tag">무료</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-lv="pro">
+      <span class="tab-name">심화편</span><span class="tab-tag pro">프로</span>
+    </button>
+    <div class="tab-spacer"></div>
+    <p class="tab-hint" id="tabHint">로드맵부터 순서대로</p>
+  </div>
+</nav>
+
+<div class="subwrap">
+  <nav class="subnav" id="subnav" aria-label="기초편 화면"></nav>
+</div>
+
+<main id="view" class="page" aria-live="polite">
+  <div class="loading"><span class="spin" aria-hidden="true"></span> 불러오는 중입니다…</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand">셀프 마케팅 도우미 · 기초편 · 심화편</p>
+    <p class="foot-line">법률 자문이 아닙니다. 광고 심의 검수는 흔한 위험 표현을 잡는 보조 장치이고, 마지막 판단과 책임은 발행하는 사람에게 있습니다.</p>
+    <p class="foot-meta">서울 서버에서 화면을 만들어 내려 줍니다 · 입력은 저장하지 않습니다</p>
+  </div>
+</footer>
+
+<dialog id="sheet" class="sheet" aria-label="지시문 상세">
+  <div class="sheet-bar">
+    <span class="sheet-title">지시문</span>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">닫기</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* 배포 때 이 한 줄만 실제 함수 주소로 바꾸면 됩니다. 키는 넣지 않습니다. */
+  window.MARKETING_CFG = { url: 'https://tygoqtirwodclwdnyfaw.supabase.co/functions/v1/marketing' };
+</script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
