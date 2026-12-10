@@ -20,7 +20,7 @@
       { key: 'discover', label: '2단계 소재 발굴', hint: '일곱 원천에서 뽑기', modes: ['sources', 'discoverForm'] },
       { key: 'auto', label: '생활 자동화', hint: '내 리듬에 맞춘 루틴', modes: ['automationForm'] },
       { key: 'safety', label: '안전벨트', hint: '올리기 전 3초 점검', modes: ['safety', 'hooks', 'thumb'] },
-      { key: 'check', label: '진단 · 프롬프트', hint: '점수보다 처방', modes: ['checkForm', 'basics'] }
+      { key: 'check', label: '진단 · 프롬프트', hint: '점수보다 실행 전략', modes: ['checkForm', 'basics'] }
     ],
     pro: [
       { key: 'gen', label: '초안 생성기', hint: '업종·소재를 넣으면 초안', modes: ['genForm'] },
@@ -39,8 +39,19 @@
     expires: 0,
     answers: {},
     autoFocus: '',
-    busy: false
+    busy: false,
+    expired: false   /* 체험이 끝나 다시 잠긴 순간인지 */
   };
+
+  /* 심화편 안내 — 잠금 화면에서 무엇이 열리는지만 알려 줍니다(내용은 서버에만) */
+  var GATE_ITEMS = [
+    ['초안 생성기', '업종·소재를 넣으면 채널별 초안 6종과 후킹 3안'],
+    ['지시문 40선', '여섯 영역 40개, 대괄호만 채우면 끝나는 실행기'],
+    ['3단계 피드백', '성과 기록 · 원소스 멀티유즈 · 리뉴얼 4걸음'],
+    ['유입 길목', '조회가 문의가 되는 3초 동선 5칸과 점검 10개'],
+    ['수익화 세팅', '유입 → 신뢰 → 상품 → 결제 4단과 가격 3층'],
+    ['심의 검수', '발행 전 위험 표현 마지막 확인']
+  ];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -122,7 +133,7 @@
       btn.textContent = '체험 끝내기';
       btn.disabled = false;
     } else {
-      chip.textContent = '맛보기';
+      chip.textContent = '기초편 무료';
       chip.classList.remove('is-pro');
       btn.textContent = '프로 체험 10분';
       btn.disabled = false;
@@ -131,24 +142,73 @@
 
   function tick() {
     if (!isPro()) {
-      if (state.expires) { clearPass(); paintTier(); loadView(); }
+      if (state.expires) { state.expired = true; clearPass(); paintTier(); loadView(); }
       return;
     }
     paintTier();
   }
 
   function unlock() {
-    if (isPro()) { clearPass(); paintTier(); loadView(true); toast('체험을 끝냈습니다. 맛보기로 돌아왔습니다.'); return; }
+    if (isPro()) { clearPass(); paintTier(); loadView(true); toast('체험을 끝냈습니다. 기초편 무료로 돌아왔습니다.'); return; }
     var btn = $('#tierBtn');
-    btn.disabled = true;
+    var gateBtn = $('#gateTrial');
+    if (btn) btn.disabled = true;
+    if (gateBtn) { gateBtn.disabled = true; gateBtn.textContent = '여는 중입니다…'; }
     api('unlock', { op: 'demo' }).then(function (res) {
+      state.expired = false;
       savePass(res.token, res.expiresIn || 600);
       paintTier();
       loadView(true);
       toast('10분 동안 심화편이 전부 열립니다.');
     }).catch(function (e) {
       toast(e.message || '체험을 열지 못했습니다.');
-    }).then(function () { btn.disabled = false; });
+      if (gateBtn) { gateBtn.disabled = false; gateBtn.textContent = '프로 체험 10분 시작'; }
+    }).then(function () { if (btn) btn.disabled = false; });
+  }
+
+  /* 프로 코드 — 서버가 코드를 확인하고 통과하면 토큰을 줍니다 */
+  function redeemCode(code) {
+    var v = String(code || '').trim();
+    if (!v) { toast('프로 코드를 넣어 주세요.'); var el = $('#gateCode'); if (el) el.focus(); return; }
+    var btn = $('#gateCodeBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    api('unlock', { op: 'code', code: v }).then(function (res) {
+      state.expired = false;
+      savePass(res.token, res.expiresIn || 600);
+      paintTier();
+      loadView(true);
+      toast(res.message || '심화편을 열었습니다.');
+    }).catch(function (e) {
+      toast(e.message || '프로 코드를 확인하지 못했습니다.');
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = '열기'; }
+    });
+  }
+
+  /* ── 잠금 화면 ───────────────────────────────────────────── */
+  function gateHtml() {
+    var items = GATE_ITEMS.map(function (it) {
+      return '<li><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></li>';
+    }).join('');
+    return '<div class="gate">'
+      + '<div class="gate-card">'
+      + '<p class="gate-badge"><span aria-hidden="true">🔒</span> 심화편 · 프로</p>'
+      + '<h2>심화편은 프로입니다</h2>'
+      + (state.expired
+        ? '<p class="gate-lead gate-lead-warn">체험 10분이 끝나 다시 잠겼습니다. 기초편은 그대로 쓰실 수 있습니다.</p>'
+        : '<p class="gate-lead">기초편만으로도 한 바퀴는 돌 수 있습니다. 심화편은 그 위에 얹는 도구입니다.</p>')
+      + '<ul class="gate-list">' + items + '</ul>'
+      + '<button type="button" class="btn-primary gate-trial" id="gateTrial">프로 체험 10분 시작</button>'
+      + '<p class="gate-fine">10분 동안 심화편이 전부 열립니다. 끝나면 화면이 스스로 다시 잠깁니다.</p>'
+      + '<form class="gate-code" id="gateCodeForm" novalidate>'
+      + '<label for="gateCode">프로 코드가 있으면</label>'
+      + '<div class="gate-code-row">'
+      + '<input id="gateCode" name="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="프로 코드를 넣어 주세요">'
+      + '<button type="submit" class="btn-ghost" id="gateCodeBtn">열기</button>'
+      + '</div>'
+      + '</form>'
+      + '<button type="button" class="btn-link gate-back" id="gateBack">기초편으로 돌아가기</button>'
+      + '</div></div>';
   }
 
   /* ── 탭 ─────────────────────────────────────────────────── */
@@ -175,6 +235,7 @@
 
   function setLevel(lv, sub) {
     if (lv !== 'basic' && lv !== 'pro') lv = 'basic';
+    if (lv === 'pro' && isPro()) state.expired = false;
     state.lv = lv;
     var list = SUBS[lv];
     state.sub = sub && list.some(function (s) { return s.key === sub; }) ? sub : list[0].key;
@@ -197,10 +258,30 @@
     return true;
   }
 
+  /* 무료 사용자가 #pro/… 주소로 들어와도 첫 화면은 언제나 기초편입니다 */
+  function startFromUrl() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    var p = h.split('/');
+    if (p[0] !== 'basic' && p[0] !== 'pro') return false;
+    if (p[0] === 'pro' && !isPro()) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+      return false;
+    }
+    setLevel(p[0], p[1]);
+    return true;
+  }
+
   /* ── 화면 ───────────────────────────────────────────────── */
   var seq = 0;
 
   function loadView(keepScroll) {
+    /* 잠긴 심화편은 내용을 부르지 않고 잠금 화면만 그립니다 */
+    if (state.lv === 'pro' && !isPro()) {
+      var gate = $('#view');
+      gate.innerHTML = gateHtml();
+      if (!keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
     var list = SUBS[state.lv];
     var cur = list.filter(function (s) { return s.key === state.sub; })[0] || list[0];
     var view = $('#view');
@@ -273,7 +354,7 @@
     var btn = $('#ckSubmit');
     if (btn && btn.disabled) return;
     var view = $('#view');
-    view.innerHTML = '<div class="loading"><span class="spin" aria-hidden="true"></span> 처방을 고르는 중입니다…</div>';
+    view.innerHTML = '<div class="loading"><span class="spin" aria-hidden="true"></span> 전략을 짜는 중입니다…</div>';
     api('checkGrade', { answers: state.answers }).then(function (r) {
       view.innerHTML = r.html;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -496,10 +577,18 @@
       var wantPrompt = t.closest('[data-open-prompt]');
       if (wantPrompt) {
         var no = wantPrompt.getAttribute('data-open-prompt');
+        if (!isPro()) {
+          setLevel('pro', 'prompts');
+          toast('심화편은 프로입니다. 10분 체험으로 열어 볼 수 있습니다.');
+          return;
+        }
         if (state.lv !== 'pro') setLevel('pro', 'prompts');
         openPrompt(no);
         return;
       }
+
+      if (t.closest('#gateTrial')) { unlock(); return; }
+      if (t.closest('#gateBack')) { setLevel('basic'); return; }
 
       var pl = t.closest('[data-prompt]');
       if (pl) { openPrompt(pl.getAttribute('data-prompt')); return; }
@@ -535,6 +624,7 @@
     });
 
     document.addEventListener('submit', function (ev) {
+      if (ev.target && ev.target.id === 'gateCodeForm') { ev.preventDefault(); redeemCode(($('#gateCode') || {}).value); return; }
       if (ev.target && ev.target.id === 'discForm') { submitDiscover(ev); return; }
       if (ev.target && ev.target.id === 'autoForm') { submitAutomation(ev); return; }
       if (ev.target && ev.target.id === 'genForm') { submitGen(ev); return; }
@@ -559,7 +649,7 @@
     paintSubnav();
     paintTier();
     bind();
-    if (!readHash()) loadView();
+    if (!startFromUrl()) loadView();
     setInterval(tick, 1000);
 
     /* 살아있는 함수인지 한 번 확인해 서버 판·등급을 맞춥니다 */
