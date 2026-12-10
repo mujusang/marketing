@@ -8,8 +8,9 @@
 work/marketing-all/                        ← 앞문 (이 폴더) — 껍데기만
   index.html  style.css  app.js            화면 틀·스타일·탭과 통신
   _tests/dev_server.mjs                    로컬 검증 서버 (실제 server.mjs 를 그대로 씀)
-  _tests/browser_check.py                  PC 1280 · 모바일 390 검증 68항목 + 스크린샷 (로컬)
-  _tests/browser_check_live.py             같은 68항목을 배포 주소로 (라이브)
+  _tests/browser_check.py                  PC 1280 · 모바일 390 검증 100항목 + 스크린샷 (로컬)
+  _tests/browser_check_live.py             같은 100항목을 배포 주소로 (라이브, 프로 코드 3항목은 로컬만)
+  _tests/book_links_check.py               추천 도서 6권 링크·판매상태 확인
   _tests/deno_check.sh                     Deno 로 함수 자체를 띄워 16항목 확인
   _build/make_web.py                       배포본(work/marketing-web) 만들기
   screenshots/                             검증 스크린샷 (pc-*, mobile-*, live/)
@@ -92,18 +93,38 @@ work/supabase/functions/marketing/         ← 주방 (서울 Edge Function)
 
 | 이름 | 주소 |
 |---|---|
-| 사주도사 (무료 만세력) | https://mujusang.github.io/saju/ |
+| 사주도사 (무료 만세력) | https://mujusang.github.io/saju/?utm_source=marketing |
 | 『AI 에이전트로 마케팅 최적화』 (크몽 29,000원) | https://kmong.com/gig/881705 |
 | 『한 장 공부법』 (크몽 17,000원) | https://kmong.com/gig/879548 |
 | 가온자리TV (유튜브) | https://www.youtube.com/@gaonjari_omc |
 | 네이버 블로그 | https://blog.naver.com/pkwing |
+
+사주도사 링크에는 `?utm_source=marketing` 이 붙어 있습니다(301로 `saju.gaonnarae.com` 으로 넘어가며 쿼리는 유지).
+
+## 화면 아래 「실전 마케팅·설득 필독 도서」
+
+`index.html` 의 `.books` 섹션(뷰 바깥, `함께 보기` 위)에 6권을 두었습니다. 카드는 제목·한 줄 이유·판본 표시뿐이고,
+누르면 그 책의 판매처 상품 페이지가 새 창으로 열립니다.
+
+| # | 책 | 상품 ID | 판본 |
+|---|---|---|---|
+| 01 | 핑크펭귄 | `S000221505591` | 개정판(10주년 기념) |
+| 02 | 스틱! | `S000200037580` | 15주년 기념판 |
+| 03 | 설득의 심리학 1 | `S000201525819` | 20주년 기념 개정증보판 |
+| 04 | 클루지 | `S000202316205` | 개정판 |
+| 05 | 뇌, 욕망의 비밀을 풀다 | `S000001813670` | 단행본 |
+| 06 | 아주 작은 습관의 힘 | `S000001813652` | 50만 부 기념 스페셜 에디션 |
+
+링크는 모두 `product.kyobobook.co.kr/detail/<상품 ID>` 입니다. 카드에는 저자·출판사·특정인·업체 이름을 쓰지 않았고,
+판매처 이름 대신 `↗` 만 두었습니다. 쿠팡 링크는 넣지 않았습니다.
 
 ## 로컬에서 보기 · 검증
 
 ```bash
 cd work/marketing-all
 node _tests/dev_server.mjs 8791        # http://127.0.0.1:8791/
-python3 _tests/browser_check.py        # PC 1280 · 모바일 390, 90항목 + 콘솔 오류 0건
+python3 _tests/browser_check.py        # PC 1280 · 모바일 390, 100항목 + 콘솔 오류 0건
+python3 _tests/book_links_check.py     # 추천 도서 6권 — 상품 페이지 200 + 제목·판매상태·재고
 bash _tests/deno_check.sh              # Deno 로 index.ts 를 띄워 16항목 (포트 8000)
 ```
 
@@ -124,7 +145,7 @@ bash _tests/deno_check.sh              # Deno 로 index.ts 를 띄워 16항목 (
 | 저장소에 올린 파일 | `index.html` · `style.css` · `app.js` · `CNAME` · `.nojekyll` · `README.md` |
 | DNS | 가비아 `CNAME marketing → mujusang.github.io.` (TTL 600, 12-10 12:51 등록) |
 | 인증서 | Let's Encrypt `CN=marketing.gaonnarae.com` (2026-12-10 ~ 2027-03-10) |
-| 검증 | 라이브 URL에서 PC 1280 · 모바일 390 **87/87 통과, 콘솔 오류 0 · 경고 0** (로컬은 프로 코드 길까지 90/90) |
+| 검증 | 라이브 URL에서 PC 1280 · 모바일 390 **97/97 통과, 콘솔 오류 0 · 경고 0** (로컬은 프로 코드 길까지 100/100) |
 
 ### 2026-12-10 수정 (배포됨)
 
@@ -133,6 +154,8 @@ bash _tests/deno_check.sh              # Deno 로 index.ts 를 띄워 16항목 (
 3. **지니 램프 아이콘** — 머리 `商` 한자를 금색 타일 위 램프·별빛 인라인 SVG 로 바꾸고 `favicon.svg` 를 새로 두었습니다.
 4. **'처방' 문구 정리** — 앞문(`점수보다 처방`→`점수보다 실행 전략`, `처방을 고르는 중`→`전략을 짜는 중`)과 서울 함수(`이번 주 처방`→`이번 주 실행 전략`, `처방의 기준`→`전략의 기준`)까지 바꿔 재배포했습니다.
 5. **화면 아래 「함께 보기 · 추천 도구」** 5개 링크 추가.
+6. **화면 아래 「실전 마케팅·설득 필독 도서」** 6권 추가(교보문고 상품 링크, 새 창).
+7. **사주도사 링크에 `?utm_source=marketing`** 추가.
 
 ```bash
 # 1) 주방(서울 Edge Function)
