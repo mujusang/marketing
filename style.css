@@ -835,6 +835,7 @@ a{color:var(--deep2)}
   .ac-icon{grid-area:icon}
   .ac-go{grid-area:go;justify-self:end}
   .ac-body{grid-area:body}
+  .ac-name{min-height:46px}
   .ac-note{font-size:11.5px}
 }
 
