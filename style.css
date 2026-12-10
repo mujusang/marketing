@@ -797,6 +797,46 @@ a{color:var(--deep2)}
   .phrases li{grid-template-columns:1fr}
 }
 
+/* ── 함께 보기 · 추천 도구 ──────────────────────────────── */
+.along{background:var(--paper2);border-top:1px solid var(--line);padding:34px 0 38px}
+.along-in{max-width:1180px;margin:0 auto;padding:0 20px}
+.along-head{margin:0 0 18px}
+.along-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.along-head h2{margin:0 0 6px;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--deep);letter-spacing:-.02em}
+.along-sub{margin:0;font-size:13px;color:var(--muted);max-width:64ch}
+.along-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+.ac{
+  display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  text-decoration:none;color:var(--ink);transition:.16s;height:100%
+}
+.ac:hover{border-color:#c3bda9;box-shadow:var(--shadow);transform:translateY(-1px)}
+.ac-icon{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+  background:#f1eee2;color:var(--deep);border:1px solid var(--line)
+}
+.ac-icon svg{width:20px;height:20px;display:block}
+.ac-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ac-name{font-size:13.8px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.ac-name em{
+  font-style:normal;font-size:10px;letter-spacing:.06em;font-weight:700;color:#2f6b4f;
+  background:#e7f1e7;border:1px solid #c6ddc6;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px
+}
+.ac-note{font-size:12px;color:var(--muted);line-height:1.5}
+.ac-go{font-size:13px;color:var(--muted);line-height:1}
+.ac:hover .ac-go{color:var(--accent)}
+@media (min-width:620px){
+  .along-list{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  .along-list{grid-template-columns:repeat(5,1fr)}
+  .ac{grid-template-columns:1fr auto;grid-template-areas:"icon go" "body body";gap:10px;padding:15px 15px 16px}
+  .ac-icon{grid-area:icon}
+  .ac-go{grid-area:go;justify-self:end}
+  .ac-body{grid-area:body}
+  .ac-note{font-size:11.5px}
+}
+
 /* ── 심화편 잠금 화면 ──────────────────────────────────── */
 .gate{padding:6px 0 10px}
 .gate-card{
