@@ -197,9 +197,9 @@
       + (state.expired
         ? '<p class="gate-lead gate-lead-warn">체험 10분이 끝나 다시 잠겼습니다. 기초편은 그대로 쓰실 수 있습니다.</p>'
         : '<p class="gate-lead">기초편만으로도 한 바퀴는 돌 수 있습니다. 심화편은 그 위에 얹는 도구입니다.</p>')
-      + '<ul class="gate-list">' + items + '</ul>'
       + '<button type="button" class="btn-primary gate-trial" id="gateTrial">프로 체험 10분 시작</button>'
       + '<p class="gate-fine">10분 동안 심화편이 전부 열립니다. 끝나면 화면이 스스로 다시 잠깁니다.</p>'
+      + '<ul class="gate-list">' + items + '</ul>'
       + '<form class="gate-code" id="gateCodeForm" novalidate>'
       + '<label for="gateCode">프로 코드가 있으면</label>'
       + '<div class="gate-code-row">'
